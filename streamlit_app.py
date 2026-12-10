@@ -12,6 +12,7 @@ import asyncio
 import json
 import os
 import time
+import traceback
 
 import streamlit as st
 
@@ -169,6 +170,8 @@ if go:
                     st.error("الموديل مشغول دلوقتي (503). جرّب نفس المستندات تاني بعد لحظات.")
                 else:
                     st.error("التشغيل وقف: " + msg[:300])
+                    with st.expander("تفاصيل الخطأ"):
+                        st.code(traceback.format_exc()[-2000:])
 
 res = st.session_state.get("result")
 if res and res.get("record"):
