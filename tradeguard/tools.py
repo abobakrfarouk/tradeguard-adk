@@ -19,6 +19,8 @@ def open_case(case_id: str, meta_json: str) -> dict:
         c["meta"] = json.loads(meta_json) if meta_json else {}
     except Exception as e:
         return {"ok": False, "error": f"meta_json is not valid JSON: {e}"}
+    if not isinstance(c["meta"], dict):
+        c["meta"] = {}
     return {"ok": True, "case_id": case_id, "meta": c["meta"]}
 
 
