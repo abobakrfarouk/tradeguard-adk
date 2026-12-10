@@ -100,6 +100,10 @@ def read_document(path, attempts=6):
                     data = json.loads(text[a:b + 1])
                 except Exception:
                     data = None
+        if isinstance(data, list):
+            data = {"fields": data}
+        if not isinstance(data, dict):
+            data = None
         if not data:
             last = "unreadable model answer"
             continue
