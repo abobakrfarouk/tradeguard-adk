@@ -64,7 +64,7 @@ def _call(path, model=MODEL):
 CACHE = "/tmp/tga/reads"
 
 
-def read_document(path, attempts=3):
+def read_document(path, attempts=6):
     """Returns {name, doc_type, fields[], raw_model} or {name, error}.
     A read already recorded for this exact file is reused instead of calling the model again."""
     name = os.path.basename(path)
@@ -83,7 +83,7 @@ def read_document(path, attempts=3):
             resp = _call(path)
         except Exception as e:
             last = f"api error: {e}"
-            time.sleep(2 * (i + 1))
+            time.sleep(3 * (i + 1))
             continue
         text = ""
         for cand in resp.get("candidates", []):
