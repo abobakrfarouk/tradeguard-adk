@@ -134,6 +134,8 @@ def _first(docs, key):
 
 
 def evaluate(docs, meta):
+    if not isinstance(meta, dict):
+        meta = {}
     """docs: [{name, doc_type, fields:[{key,value,page,quote,confidence}], error?}]
     meta: {role,direction,origin,destination,mode,product,hs_code}
     Returns findings with evidence, a summary, and a verdict."""
