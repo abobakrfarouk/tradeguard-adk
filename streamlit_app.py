@@ -155,9 +155,25 @@ if go:
                     "hs_code": hs_code}
             case_id = "TG-" + time.strftime("%Y%m%d-%H%M%S")
             steps = []
+            record = None
+            seconds = 0.0
+            last_exc = None
             try:
                 with st.spinner("الوكيل بيقرأ المستندات ويشغّل القواعد..."):
-                    record, seconds = asyncio.run(_run_agent(case_id, meta, files, steps))
+                    for attempt in range(4):
+                        try:
+                            record, seconds = asyncio.run(_run_agent(case_id, meta, files, steps))
+                            break
+                        except Exception as exc:
+                            last_exc = exc
+                            text = str(exc)
+                            if ("503" in text or "UNAVAILABLE" in text or "429" in text
+                                    or "RESOURCE_EXHAUSTED" in text) and attempt < 3:
+                                time.sleep(6 * (attempt + 1))
+                                continue
+                            raise
+                    if record is None and last_exc is not None:
+                        raise last_exc
                 st.session_state["result"] = {"record": record, "steps": steps,
                                               "seconds": seconds, "meta": meta,
                                               "documents": [os.path.basename(p) for p in files],
