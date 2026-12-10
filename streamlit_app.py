@@ -185,6 +185,7 @@ if go:
                 elif "503" in msg or "UNAVAILABLE" in msg:
                     st.error("الموديل مشغول دلوقتي (503). جرّب نفس المستندات تاني بعد لحظات.")
                 else:
+                    print(traceback.format_exc(), flush=True)
                     st.error("التشغيل وقف: " + msg[:300])
                     with st.expander("تفاصيل الخطأ"):
                         st.code(traceback.format_exc()[-2000:])
